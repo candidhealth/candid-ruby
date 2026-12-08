@@ -13,7 +13,7 @@ module Candid
       @raw_client = Candid::Internal::Http::RawClient.new(
         base_url: base_url || environment&.dig(:candid_api),
         headers: {
-          "User-Agent" => "candidhealth/1.41.1",
+          "User-Agent" => "candidhealth/1.42.0",
           "X-Fern-Language" => "Ruby"
         }
       )
@@ -37,6 +37,11 @@ module Candid
     # @return [Candid::ChargeCapture::Client]
     def charge_capture
       @charge_capture ||= Candid::ChargeCapture::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)
+    end
+
+    # @return [Candid::ChargeEntry::Client]
+    def charge_entry
+      @charge_entry ||= Candid::ChargeEntry::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)
     end
 
     # @return [Candid::Contracts::Client]

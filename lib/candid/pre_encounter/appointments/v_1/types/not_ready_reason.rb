@@ -22,6 +22,7 @@ module Candid
             NEW_INSURANCE = "NEW_INSURANCE"
             PRIOR_APPOINTMENT_NOT_READY = "PRIOR_APPOINTMENT_NOT_READY"
             NO_COVERAGE = "NO_COVERAGE"
+            COPAY_UPDATED = "COPAY_UPDATED"
             ERROR = "ERROR"
             MANUAL = "MANUAL"
           end

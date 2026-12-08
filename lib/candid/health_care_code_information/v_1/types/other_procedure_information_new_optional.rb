@@ -1,0 +1,15 @@
+# frozen_string_literal: true
+
+module Candid
+  module HealthCareCodeInformation
+    module V1
+      module Types
+        class OtherProcedureInformationNewOptional < Internal::Types::Model
+          field :other_procedure_code_qualifier, -> { Candid::HealthCareCodeInformation::V1::Types::OtherProcedureInformationCodeQualifier }, optional: true, nullable: false
+          field :other_procedure_code, -> { String }, optional: true, nullable: false
+          field :other_procedure_date, -> { String }, optional: true, nullable: false
+        end
+      end
+    end
+  end
+end

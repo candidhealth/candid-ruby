@@ -8,6 +8,8 @@ module Candid
         field :address_2, -> { String }, optional: true, nullable: false, api_name: "address2"
         field :city, -> { String }, optional: false, nullable: false
         field :state, -> { Candid::Commons::Types::State }, optional: false, nullable: false
+        field :country, -> { String }, optional: true, nullable: false
+        field :administrative_area, -> { String }, optional: true, nullable: false
         field :zip_code, -> { String }, optional: false, nullable: false
       end
     end

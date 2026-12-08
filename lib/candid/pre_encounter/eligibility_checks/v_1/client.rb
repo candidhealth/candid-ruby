@@ -320,6 +320,42 @@ module Candid
               raise error_class.new(response.body, code: code)
             end
           end
+
+          # Looks up a patient's Medicare Beneficiary Identifier (MBI) from demographics via a 270/271
+          # sent to one of Stedi's dedicated MBI lookup payer IDs. Requires enrollment with Stedi for
+          # the payer ID used (MBILU with SSN, MBILUNOSSN without) before real lookups will succeed.
+          #
+          # @param request_options [Hash]
+          # @param params [Candid::PreEncounter::EligibilityChecks::V1::Types::MbiLookupRequest]
+          # @option request_options [String] :base_url
+          # @option request_options [Hash{String => Object}] :additional_headers
+          # @option request_options [Hash{String => Object}] :additional_query_parameters
+          # @option request_options [Hash{String => Object}] :additional_body_parameters
+          # @option request_options [Integer] :timeout_in_seconds
+          #
+          # @return [Candid::PreEncounter::EligibilityChecks::V1::Types::MbiLookupResponse]
+          def mbi_lookup(request_options: {}, **params)
+            params = Candid::Internal::Types::Utils.normalize_keys(params)
+            request = Candid::Internal::JSON::Request.new(
+              base_url: request_options[:base_url] || @base_url || @environment&.dig(:pre_encounter),
+              method: "POST",
+              path: "/eligibility-checks/v1/mbi-lookup",
+              body: Candid::PreEncounter::EligibilityChecks::V1::Types::MbiLookupRequest.new(params).to_h,
+              request_options: request_options
+            )
+            begin
+              response = @client.send(request)
+            rescue Net::HTTPRequestTimeout
+              raise Candid::Errors::TimeoutError
+            end
+            code = response.code.to_i
+            if code.between?(200, 299)
+              Candid::PreEncounter::EligibilityChecks::V1::Types::MbiLookupResponse.load(response.body)
+            else
+              error_class = Candid::Errors::ResponseError.subclass_for_code(code)
+              raise error_class.new(response.body, code: code)
+            end
+          end
         end
       end
     end

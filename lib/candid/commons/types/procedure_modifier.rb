@@ -90,6 +90,8 @@ module Candid
         AT = "AT"
         AZ = "AZ"
         BA = "BA"
+        BB = "BB"
+        BC = "BC"
         BG = "BG"
         BL = "BL"
         BO = "BO"

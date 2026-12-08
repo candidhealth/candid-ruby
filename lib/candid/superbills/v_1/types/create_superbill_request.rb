@@ -12,6 +12,7 @@ module Candid
           field :output_format, -> { Candid::Superbills::V1::Types::SuperbillOutputFormat }, optional: true, nullable: false
           field :include_merged_patient_data, -> { Internal::Types::Boolean }, optional: true, nullable: false
           field :include_unfinalized_claim_financials, -> { Internal::Types::Boolean }, optional: true, nullable: false
+          field :include_transaction_detail, -> { Internal::Types::Boolean }, optional: true, nullable: false
         end
       end
     end

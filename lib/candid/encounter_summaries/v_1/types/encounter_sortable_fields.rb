@@ -15,6 +15,7 @@ module Candid
           SECONDARY_PAYER_ID = "secondary_payer_id"
           CLAIM_STATUS = "status"
           PATIENT_NAME = "patient_name"
+          PATIENT_LAST_NAME = "patient_last_name"
           BILLING_PROVIDER_TAX_ID = "billing_provider_tax_id"
           BILLING_PROVIDER_NPI = "billing_provider_npi"
           RENDERING_PROVIDER_NPI = "rendering_provider_npi"

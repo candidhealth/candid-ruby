@@ -14,7 +14,6 @@ module Candid
             field :part_b_effective_date, -> { String }, optional: true, nullable: false
             field :medicare_advantage_plan, -> { String }, optional: true, nullable: false
             field :errors, -> { Internal::Types::Array[Candid::PreEncounter::EligibilityChecks::V1::Types::EligibilityCheckErrorDetails] }, optional: true, nullable: false
-            field :raw_response, -> { Object }, optional: true, nullable: false
           end
         end
       end

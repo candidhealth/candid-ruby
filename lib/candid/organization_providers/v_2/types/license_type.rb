@@ -120,6 +120,8 @@ module Candid
           SWT = "SWT"
           IMFT = "IMFT"
           RT = "RT"
+          BT = "BT"
+          ABAT = "ABAT"
         end
       end
     end

@@ -89,6 +89,8 @@ module Candid
         AS = "AS"
         AT = "AT"
         AZ = "AZ"
+        B_1 = "B1"
+        B_2 = "B2"
         BA = "BA"
         BB = "BB"
         BC = "BC"

@@ -46,6 +46,7 @@ module Candid
           field :external_id, -> { Candid::EncounterSummaries::V1::Types::StringFilter }, optional: true, nullable: false
           field :claim_id, -> { Candid::EncounterSummaries::V1::Types::UuidSetFilter }, optional: true, nullable: false
           field :patient_external_id, -> { Candid::EncounterSummaries::V1::Types::StringFilter }, optional: true, nullable: false
+          field :patient_last_name, -> { Candid::EncounterSummaries::V1::Types::RangeableStringFilter }, optional: true, nullable: false
           field :patient_state, -> { Candid::EncounterSummaries::V1::Types::SetFilter }, optional: true, nullable: false
           field :billable_status, -> { Candid::EncounterSummaries::V1::Types::SetFilter }, optional: true, nullable: false
           field :responsible_party, -> { Candid::EncounterSummaries::V1::Types::SetFilter }, optional: true, nullable: false

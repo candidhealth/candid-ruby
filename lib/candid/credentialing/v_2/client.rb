@@ -338,6 +338,12 @@ module Candid
           raise error_class.new(response.body, code: code)
         end
 
+        # Partially updates a credentialing span. Only fields included in the request are changed; omitted fields keep
+        # their current values.
+        # **Warning:** explicitly sending `null` for `start_date` clears that field in the database. Omit `start_date`
+        # entirely to leave it unchanged, and send a complete (PUT-style) representation in a single PATCH request
+        # rather than partial or empty field values.
+        #
         # @param request_options [Hash]
         # @param params [Candid::Credentialing::V2::Types::ProviderCredentialingSpanUpdate]
         # @option request_options [String] :base_url

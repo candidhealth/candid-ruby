@@ -5643,6 +5643,21 @@ client.credentialing.v_2.delete(provider_credentialing_id: "d5e9c84f-c2b2-4bf4-b
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Partially updates a credentialing span. Only fields included in the request are changed; omitted fields keep their current values.
+**Warning:** explicitly sending `null` for `start_date` clears that field in the database. Omit `start_date` entirely to leave it unchanged, and send a complete (PUT-style) representation in a single PATCH request rather than partial or empty field values.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -5691,7 +5706,7 @@ client.credentialing.v_2.update(provider_credentialing_id: "d5e9c84f-c2b2-4bf4-b
 <dl>
 <dd>
 
-**start_date:** `String` — Start date of the credentialing span.
+**start_date:** `String` — Start date of the credentialing span. Sending `null` explicitly clears the existing start date; omit this field to leave it unchanged.
     
 </dd>
 </dl>
@@ -6456,6 +6471,21 @@ client.credentialing.v_3.delete(provider_credentialing_id: "d5e9c84f-c2b2-4bf4-b
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Partially updates a credentialing span. Only fields included in the request are changed; omitted fields keep their current values.
+**Warning:** explicitly sending `null` for `start_date` clears that field in the database. Omit `start_date` entirely to leave it unchanged, and send a complete (PUT-style) representation in a single PATCH request rather than partial or empty field values.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -6504,7 +6534,7 @@ client.credentialing.v_3.update(provider_credentialing_id: "d5e9c84f-c2b2-4bf4-b
 <dl>
 <dd>
 
-**start_date:** `String` — Start date of the credentialing span.
+**start_date:** `String` — Start date of the credentialing span. Sending `null` explicitly clears the existing start date; omit this field to leave it unchanged.
     
 </dd>
 </dl>
@@ -14981,6 +15011,19 @@ client.patient_refunds.v_1.create(
 <dd>
 
 **refund_reason:** `Candid::Financials::Types::RefundReason` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source_internal_id:** `String` 
+
+The client's own identifier for this refund. When provided by an API client, a retry with the
+same source_internal_id returns the original refund instead of creating a duplicate; a retry
+with a different amount or patient is rejected with a 409. Voiding a refund frees its
+source_internal_id for reuse.
     
 </dd>
 </dl>

@@ -173,6 +173,42 @@ module Candid
             raise error_class.new(response.body, code: code)
           end
         end
+
+        # Creates a payer plan directly in the given payer group. The payer plan is immediately covered by any
+        # contracts, credentialing, and fee schedules attached to the payer group.
+        #
+        # @param request_options [Hash]
+        # @param params [Candid::PayerPlanGroups::V1::Types::MutablePayerPlanGroup]
+        # @option request_options [String] :base_url
+        # @option request_options [Hash{String => Object}] :additional_headers
+        # @option request_options [Hash{String => Object}] :additional_query_parameters
+        # @option request_options [Hash{String => Object}] :additional_body_parameters
+        # @option request_options [Integer] :timeout_in_seconds
+        # @option params [Candid::Commons::Types::PayerGroupId] :payer_group_id
+        #
+        # @return [Candid::PayerPlanGroups::V1::Types::PayerPlanGroup]
+        def create_payer_plan(request_options: {}, **params)
+          params = Candid::Internal::Types::Utils.normalize_keys(params)
+          request = Candid::Internal::JSON::Request.new(
+            base_url: request_options[:base_url] || @base_url || @environment&.dig(:candid_api),
+            method: "POST",
+            path: "/api/payer-groups/v1/#{params[:payer_group_id]}/payer-plans",
+            body: Candid::PayerPlanGroups::V1::Types::MutablePayerPlanGroup.new(params).to_h,
+            request_options: request_options
+          )
+          begin
+            response = @client.send(request)
+          rescue Net::HTTPRequestTimeout
+            raise Candid::Errors::TimeoutError
+          end
+          code = response.code.to_i
+          if code.between?(200, 299)
+            Candid::PayerPlanGroups::V1::Types::PayerPlanGroup.load(response.body)
+          else
+            error_class = Candid::Errors::ResponseError.subclass_for_code(code)
+            raise error_class.new(response.body, code: code)
+          end
+        end
       end
     end
   end

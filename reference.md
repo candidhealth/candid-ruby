@@ -15538,6 +15538,82 @@ client.payer_groups.v_1.update(
 </dl>
 </details>
 
+<details><summary><code>client.payer_groups.v_1.<a href="/lib/candid/payer_groups/v_1/client.rb">create_payer_plan</a>(payer_group_id, request) -> Candid::PayerPlanGroups::V1::Types::PayerPlanGroup</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a payer plan directly in the given payer group. The payer plan is immediately covered by any
+contracts, credentialing, and fee schedules attached to the payer group.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.payer_groups.v_1.create_payer_plan(
+  payer_group_id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+  plan_group_name: "plan_group_name",
+  payer_uuid: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+  plan_type: "09"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**payer_group_id:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Candid::PayerPlanGroups::V1::Types::MutablePayerPlanGroup` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Candid::PayerGroups::V1::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## PayerPlanGroups V1
 <details><summary><code>client.payer_plan_groups.v_1.<a href="/lib/candid/payer_plan_groups/v_1/client.rb">get_multi</a>() -> Candid::PayerPlanGroups::V1::Types::PayerPlanGroupPage</code></summary>
 <dl>
@@ -21878,6 +21954,79 @@ Sets an organization external provider as deactivated. The path must contain the
 
 ```ruby
 client.pre_encounter.organization_external_providers.v_1.deactivate(
+  id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+  version: "version"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**version:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Candid::PreEncounter::OrganizationExternalProviders::V1::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pre_encounter.organization_external_providers.v_1.<a href="/lib/candid/pre_encounter/organization_external_providers/v_1/client.rb">reactivate</a>(id, version) -> </code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes the deactivated flag for an organization external provider. The path must contain the most recent version plus 1 to prevent race conditions. Reactivating historic versions is not supported. BadRequestError is returned when the NPI is already in use by another active provider.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.pre_encounter.organization_external_providers.v_1.reactivate(
   id: "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
   version: "version"
 )

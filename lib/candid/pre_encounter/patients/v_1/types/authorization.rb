@@ -20,6 +20,7 @@ module Candid
             field :billing_provider_npi, -> { String }, optional: true, nullable: false
             field :service_facility, -> { Candid::PreEncounter::Common::Types::PatientServiceFacility }, optional: true, nullable: false
             field :dx_codes, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+            field :utilization_group_id, -> { String }, optional: true, nullable: false
           end
         end
       end

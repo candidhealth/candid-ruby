@@ -17,6 +17,7 @@ module Candid
             field :apply_for_all_cpt_codes, -> { Internal::Types::Boolean }, optional: true, nullable: false, api_name: "applyForAllCptCodes"
             field :payer_id, -> { String }, optional: true, nullable: false
             field :payer_name, -> { String }, optional: true, nullable: false
+            field :utilization_group_id, -> { String }, optional: true, nullable: false
           end
         end
       end
